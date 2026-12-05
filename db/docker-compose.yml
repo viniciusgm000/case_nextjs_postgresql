@@ -1,0 +1,55 @@
+# Use postgres/example user/password credentials
+# WARNING: for local testing only. As written, Adminer is published on port 8080 on
+# every interface and the database password is "mypassword", so anyone who can reach
+# this host on port 8080 can log in to the database as its superuser. Change the
+# password and publish the port on localhost only (127.0.0.1:8080:8080) otherwise.
+
+services:
+
+  db:
+    image: postgres:18
+    container_name: postgres_db
+    restart: always
+    # set shared memory limit when using docker compose
+    shm_size: 128mb
+    # or set shared memory limit when deploy via swarm stack
+    #volumes:
+    #  - type: tmpfs
+    #    target: /dev/shm
+    #    tmpfs:
+    #      size: 134217728 # 128*2^20 bytes = 128Mb
+    environment:
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: mydb
+    ports:
+      - "7070:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./init-scripts:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "bash", "-c", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  seeder:
+    image: python:3.12-slim
+    working_dir: /app
+    volumes:
+      - ./seeder:/app
+    environment:
+      DATABASE_URL: postgresql://myuser:mypassword@db:5432/mydb
+    depends_on:
+      db:
+        condition: service_healthy
+    command: sh -c "pip install --no-cache-dir -r requirements.txt && python seed.py"
+
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - 8080:8080
+
+volumes:
+  postgres_data:
