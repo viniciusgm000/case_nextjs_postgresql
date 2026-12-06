@@ -18,7 +18,7 @@ interface KpiCardProps {
 
 export function KpiCard({ kpis }: KpiCardProps) {
   return (
-    <Card size="default" className="mx-auto w-full">
+    <Card size="default" className="mx-auto w-full h-full">
       <CardHeader>
         <CardTitle>KPIs</CardTitle>
       </CardHeader>

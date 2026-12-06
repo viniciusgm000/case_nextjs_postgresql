@@ -1,5 +1,6 @@
 'use client'
 
+import { Field, FieldLabel } from "./ui/field";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 
 interface Item {
@@ -22,20 +23,23 @@ export function SelectFilter({ items, value, placeholder = 'UF', param, updateQu
 
 	return (
 		<div>
-			<Select items={formattedItems} value={value} onValueChange={(updateValue) => updateQuery(param, String(updateValue))}>
-				<SelectTrigger className="w-45">
-					<SelectValue placeholder={placeholder}/>
-				</SelectTrigger>
-				<SelectContent>
-					<SelectGroup>
-						{formattedItems.map((item) => (
-							<SelectItem key={item.value} value={item.value}>
-								{item.label}
-							</SelectItem>
-						))}
-					</SelectGroup>
-				</SelectContent>
-			</Select>
+			<Field className="w-full">
+				<FieldLabel>{placeholder}</FieldLabel>
+				<Select items={formattedItems} value={value} onValueChange={(updateValue) => updateQuery(param, String(updateValue))}>
+					<SelectTrigger className="w-45">
+						<SelectValue/>
+					</SelectTrigger>
+					<SelectContent>
+						<SelectGroup>
+							{formattedItems.map((item) => (
+								<SelectItem key={item.value} value={item.value} className="flex flex-col">
+									{item.label}
+								</SelectItem>
+							))}
+						</SelectGroup>
+					</SelectContent>
+				</Select>
+			</Field>
 		</div>
 	);
 }

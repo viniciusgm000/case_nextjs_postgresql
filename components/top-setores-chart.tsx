@@ -41,20 +41,25 @@ export function TopSetoresChart({ topSetores }: TopSetoresChartProps) {
         <CardTitle>Top 10 Setores</CardTitle>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig} className="min-h-auto w-full">
-					<PieChart accessibilityLayer data={data}>
-						<ChartTooltip content={<ChartTooltipContent />}
-							formatter={(value) => (
-								<div>
-									Porcentagem do todo: {(Number(value))}%
-								</div>
-							)}
-						/>
-						<Pie nameKey="nome" dataKey="participacaoPct"
-							label={({ payload }) => payload.nome}						
-						/>
-					</PieChart>
-				</ChartContainer>
+				{
+					topSetores.length === 0 ?
+						<div className="flex justify-center">Não há registros de setores para os filtros selecionados</div>
+					:
+					<ChartContainer config={chartConfig} className="min-h-auto w-full">
+						<PieChart accessibilityLayer data={data}>
+							<ChartTooltip content={<ChartTooltipContent />}
+								formatter={(value) => (
+									<div>
+										Porcentagem do todo: {(Number(value))}%
+									</div>
+								)}
+							/>
+							<Pie nameKey="nome" dataKey="participacaoPct"
+								label={({ payload }) => payload.nome}						
+							/>
+						</PieChart>
+					</ChartContainer>
+				}
       </CardContent>
     </Card>
   );

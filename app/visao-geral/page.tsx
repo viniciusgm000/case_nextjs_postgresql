@@ -31,6 +31,7 @@ export default async function VisaoGeral(
 	if (resolvedParams.anoFim) query.set('anoFim', String(resolvedParams.anoFim));
 
 	const data = await fetchData(query);
+	
 	return (
 		<div>
 			<div className="full mx-4">

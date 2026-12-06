@@ -29,28 +29,33 @@ export function SerieMensalChart({ serieMensal }: SerieMensalChartProps) {
         <CardTitle>Evolução Mensal</CardTitle>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig} className="min-h-auto w-full">
-					<LineChart accessibilityLayer data={serieMensal}>
-						<CartesianGrid vertical={false} />
-						<XAxis
-							dataKey="periodo"
-							tickLine={false}
-							tickMargin={10}
-							axisLine={false}
-						/>
-						<ChartTooltip content={<ChartTooltipContent />}
-							formatter={(value) => (
-								<div>
-									Valor em USD: {formatCompactNumber(Number(value))}
-								</div>
-							)}
-						/>
-						<Line dataKey="valorUsd"/>
-						<ChartLegend
-							content={<ChartLegendContent nameKey="valorUsd" />}
-						/>
-					</LineChart>
-				</ChartContainer>
+				{
+					serieMensal.every((item) => item.valorUsd === 0) ?
+						<div className="flex justify-center">Não há registros mensais para os filtros selecionados</div>
+					:
+						<ChartContainer config={chartConfig} className="min-h-auto w-full">
+							<LineChart accessibilityLayer data={serieMensal}>
+								<CartesianGrid vertical={false} />
+								<XAxis
+									dataKey="periodo"
+									tickLine={false}
+									tickMargin={10}
+									axisLine={false}
+								/>
+								<ChartTooltip content={<ChartTooltipContent />}
+									formatter={(value) => (
+										<div>
+											Valor em USD: {formatCompactNumber(Number(value))}
+										</div>
+									)}
+								/>
+								<Line dataKey="valorUsd"/>
+								<ChartLegend
+									content={<ChartLegendContent nameKey="valorUsd" />}
+								/>
+							</LineChart>
+						</ChartContainer>
+				}
       </CardContent>
     </Card>
   );
