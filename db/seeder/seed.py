@@ -34,7 +34,7 @@ def main() -> None:
 	setores = load_list("setores.json")
 	empresas = [
 		{
-			"cnpj": r["cnpj"].strip(),
+			"cnpj": "".join(c for c in r["cnpj"].strip() if c.isdigit()),
 			"razao_social": r["razaoSocial"].strip(),
 			"uf": r["uf"].strip().upper(),
 			"setor_id": r["setorId"].strip(),
@@ -54,7 +54,7 @@ def main() -> None:
 	empresa_lookup = {e["cnpj"]: e for e in empresas}
 	comex = []
 	for r in load_list("comercio-exterior.json"):
-		cnpj = r["cnpj"].strip()
+		cnpj = "".join(c for c in r["cnpj"].strip() if c.isdigit())
 		emp = empresa_lookup.get(cnpj)
 		uf = (r.get("uf") or (emp["uf"] if emp else "")).strip().upper()
 		setor_id = (
