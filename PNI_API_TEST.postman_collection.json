@@ -1,0 +1,310 @@
+{
+	"info": {
+		"_postman_id": "e6245beb-ee7c-4fd4-abba-221f0a030e89",
+		"name": "PNI_API_TEST variable localhost:3000",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "60220362"
+	},
+	"item": [
+		{
+			"name": "GET empresas 200",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{BASE_URL}}/api/empresas",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"empresas"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET cadeia 400",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{BASE_URL}}/api/cadeia",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"cadeia"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET cadeia 404 cnpj",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{BASE_URL}}/api/cadeia?cnpj=12345678910&niveis=1",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"cadeia"
+					],
+					"query": [
+						{
+							"key": "cnpj",
+							"value": "12345678910"
+						},
+						{
+							"key": "niveis",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET cadeia 404 Nivel",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{BASE_URL}}/api/cadeia?cnpj=12345678910&niveis=3",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"cadeia"
+					],
+					"query": [
+						{
+							"key": "cnpj",
+							"value": "12345678910"
+						},
+						{
+							"key": "niveis",
+							"value": "3"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET cadeia 200",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{BASE_URL}}/api/cadeia?cnpj=99000010000195&niveis=1",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"cadeia"
+					],
+					"query": [
+						{
+							"key": "cnpj",
+							"value": "99000010000195"
+						},
+						{
+							"key": "niveis",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET visao-geral 200 com setorId",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{BASE_URL}}/api/visao-geral?uf=PR&anoInicio=2024&anoFim=2025&fluxo=exportacao&setorId=S07",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"visao-geral"
+					],
+					"query": [
+						{
+							"key": "uf",
+							"value": "PR"
+						},
+						{
+							"key": "anoInicio",
+							"value": "2024"
+						},
+						{
+							"key": "anoFim",
+							"value": "2025"
+						},
+						{
+							"key": "fluxo",
+							"value": "exportacao"
+						},
+						{
+							"key": "setorId",
+							"value": "S07"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET visao-geral 200 sem setorId",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{BASE_URL}}/api/visao-geral?uf=PR&anoInicio=2024&anoFim=2025&fluxo=exportacao",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"visao-geral"
+					],
+					"query": [
+						{
+							"key": "uf",
+							"value": "PR"
+						},
+						{
+							"key": "anoInicio",
+							"value": "2024"
+						},
+						{
+							"key": "anoFim",
+							"value": "2025"
+						},
+						{
+							"key": "fluxo",
+							"value": "exportacao"
+						},
+						{
+							"key": "setorId",
+							"value": "S07",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET visao-geral 200 completa",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{BASE_URL}}/api/visao-geral",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"visao-geral"
+					],
+					"query": [
+						{
+							"key": "uf",
+							"value": "PR",
+							"disabled": true
+						},
+						{
+							"key": "anoInicio",
+							"value": "2024",
+							"disabled": true
+						},
+						{
+							"key": "anoFim",
+							"value": "2025",
+							"disabled": true
+						},
+						{
+							"key": "fluxo",
+							"value": "exportacao",
+							"disabled": true
+						},
+						{
+							"key": "setorId",
+							"value": "S07",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "BASE_URL",
+			"value": ""
+		}
+	]
+}
