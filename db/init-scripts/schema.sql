@@ -34,6 +34,27 @@ CREATE TABLE IF NOT EXISTS comercio_exterior (
     UNIQUE (ano, mes, cnpj, pais_parceiro, fluxo)
 );
 
-/*
-	Add indexes to optimize queries if necessary, a index for each relevant field of comercio_exterior should work well enough
-*/
+CREATE INDEX CONCURRENTLY idx_ce_fluxo_uf_setor_ano_mes_inc
+ON comercio_exterior (fluxo, uf, setor_id, ano, mes)
+INCLUDE (valor_usd_fob, cnpj);
+
+CREATE INDEX CONCURRENTLY idx_ce_ano_mes_idx_fluxo_uf_setor
+ON comercio_exterior (((ano * 12) + (mes - 1)), fluxo, uf, setor_id)
+INCLUDE (valor_usd_fob);
+
+CREATE INDEX CONCURRENTLY idx_ce_uf_fluxo_ano_inc
+ON comercio_exterior (uf, fluxo, ano)
+INCLUDE (setor_id, valor_usd_fob, cnpj);
+
+
+CREATE INDEX CONCURRENTLY idx_cadeia_origem_setor_id
+ON cadeia (origem_setor_id)
+INCLUDE (destino_setor_id, intensidade);
+
+CREATE INDEX CONCURRENTLY idx_cadeia_destino_setor_id
+ON cadeia (destino_setor_id)
+INCLUDE (origem_setor_id, intensidade);
+
+CREATE INDEX CONCURRENTLY idx_empresas_setor_id_cnpj
+ON empresas (setor_id)
+INCLUDE (cnpj);

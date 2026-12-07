@@ -1,0 +1,106 @@
+                                                                          QUERY PLAN                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Nested Loop  (cost=4235.40..4235.57 rows=1 width=32) (actual time=15.570..15.577 rows=1.00 loops=1)
+   Buffers: shared hit=1282
+   CTE comercio
+     ->  Seq Scan on comercio_exterior  (cost=0.00..1105.18 rows=2417 width=67) (actual time=1.343..2.813 rows=2516.00 loops=1)
+           Filter: ((ano >= 2024) AND (ano <= 2025) AND (uf = 'PR'::bpchar) AND (fluxo = 'exportacao'::text))
+           Rows Removed by Filter: 31543
+           Buffers: shared hit=424
+   CTE cobertura
+     ->  Aggregate  (cost=1445.77..1445.78 rows=1 width=8) (actual time=4.179..4.179 rows=1.00 loops=1)
+           Buffers: shared hit=424
+           ->  Seq Scan on comercio_exterior comercio_exterior_1  (cost=0.00..764.59 rows=34059 width=4) (actual time=0.004..1.453 rows=34059.00 loops=1)
+                 Buffers: shared hit=424
+   CTE janela_anterior
+     ->  CTE Scan on cobertura c_1  (cost=0.00..0.02 rows=1 width=28) (actual time=4.180..4.181 rows=1.00 loops=1)
+           Storage: Memory  Maximum Storage: 17kB
+           Buffers: shared hit=424
+   CTE totais
+     ->  Aggregate  (cost=202.29..202.31 rows=1 width=22) (actual time=5.538..5.538 rows=1.00 loops=1)
+           Buffers: shared hit=427
+           ->  Sort  (cost=184.16..190.21 rows=2417 width=50) (actual time=5.115..5.211 rows=2516.00 loops=1)
+                 Sort Key: comercio_1.cnpj
+                 Sort Method: quicksort  Memory: 195kB
+                 Buffers: shared hit=427
+                 ->  CTE Scan on comercio comercio_1  (cost=0.00..48.34 rows=2417 width=50) (actual time=1.345..3.309 rows=2516.00 loops=1)
+                       Storage: Memory  Maximum Storage: 271kB
+                       Buffers: shared hit=424
+   ->  Nested Loop  (cost=1295.90..1296.02 rows=1 width=106) (actual time=14.186..14.190 rows=1.00 loops=1)
+         Buffers: shared hit=1278
+         ->  Nested Loop  (cost=1117.33..1117.43 rows=1 width=74) (actual time=13.303..13.305 rows=1.00 loops=1)
+               Buffers: shared hit=1275
+               ->  Nested Loop  (cost=0.00..0.08 rows=1 width=56) (actual time=9.722..9.724 rows=1.00 loops=1)
+                     Buffers: shared hit=851
+                     ->  Nested Loop  (cost=0.00..0.05 rows=1 width=38) (actual time=9.721..9.722 rows=1.00 loops=1)
+                           Buffers: shared hit=851
+                           ->  CTE Scan on totais t  (cost=0.00..0.02 rows=1 width=22) (actual time=5.539..5.539 rows=1.00 loops=1)
+                                 Storage: Memory  Maximum Storage: 17kB
+                                 Buffers: shared hit=427
+                           ->  CTE Scan on janela_anterior ja  (cost=0.00..0.02 rows=1 width=16) (actual time=4.181..4.181 rows=1.00 loops=1)
+                                 Storage: Memory  Maximum Storage: 17kB
+                                 Buffers: shared hit=424
+                     ->  CTE Scan on totais t_1  (cost=0.00..0.02 rows=1 width=18) (actual time=0.000..0.001 rows=1.00 loops=1)
+                           Storage: Memory  Maximum Storage: 17kB
+               ->  Aggregate  (cost=1117.33..1117.34 rows=1 width=18) (actual time=3.579..3.579 rows=1.00 loops=1)
+                     Buffers: shared hit=424
+                     ->  Nested Loop  (cost=0.00..1115.65 rows=669 width=8) (actual time=0.649..3.364 rows=2481.00 loops=1)
+                           Join Filter: ((((ce.ano * 12) + (ce.mes - 1)) >= ja_1.prev_start_idx) AND (((ce.ano * 12) + (ce.mes - 1)) <= ja_1.prev_end_idx))
+                           Rows Removed by Join Filter: 3768
+                           Buffers: shared hit=424
+                           ->  CTE Scan on janela_anterior ja_1  (cost=0.00..0.02 rows=1 width=8) (actual time=0.000..0.001 rows=1.00 loops=1)
+                                 Storage: Memory  Maximum Storage: 17kB
+                           ->  Seq Scan on comercio_exterior ce  (cost=0.00..934.88 rows=6025 width=12) (actual time=0.014..2.827 rows=6249.00 loops=1)
+                                 Filter: ((uf = 'PR'::bpchar) AND (fluxo = 'exportacao'::text))
+                                 Rows Removed by Filter: 27810
+                                 Buffers: shared hit=424
+         ->  Aggregate  (cost=178.57..178.58 rows=1 width=32) (actual time=0.882..0.883 rows=1.00 loops=1)
+               Buffers: shared hit=3
+               ->  Sort  (cost=153.57..156.07 rows=1000 width=22) (actual time=0.834..0.836 rows=24.00 loops=1)
+                     Sort Key: idx.idx
+                     Sort Method: quicksort  Memory: 25kB
+                     Buffers: shared hit=3
+                     ->  Hash Left Join  (cost=69.47..103.74 rows=1000 width=22) (actual time=0.781..0.803 rows=24.00 loops=1)
+                           Hash Cond: (to_char((make_date((idx.idx / 12), ((idx.idx % 12) + 1), 1))::timestamp with time zone, 'YYYY-MM'::text) = m.periodo)
+                           ->  Nested Loop  (cost=0.00..20.02 rows=1000 width=4) (actual time=0.008..0.011 rows=24.00 loops=1)
+                                 ->  CTE Scan on janela_anterior ja_2  (cost=0.00..0.02 rows=1 width=8) (actual time=0.000..0.000 rows=1.00 loops=1)
+                                       Storage: Memory  Maximum Storage: 17kB
+                                 ->  Function Scan on generate_series idx  (cost=0.00..10.00 rows=1000 width=4) (actual time=0.006..0.008 rows=24.00 loops=1)
+                           ->  Hash  (cost=68.72..68.72 rows=60 width=50) (actual time=0.763..0.764 rows=24.00 loops=1)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 10kB
+                                 ->  Subquery Scan on m  (cost=66.47..68.72 rows=60 width=50) (actual time=0.741..0.757 rows=24.00 loops=1)
+                                       ->  HashAggregate  (cost=66.47..68.12 rows=60 width=54) (actual time=0.741..0.755 rows=24.00 loops=1)
+                                             Group Key: comercio.ano, comercio.mes
+                                             Batches: 1  Memory Usage: 32kB
+                                             ->  CTE Scan on comercio  (cost=0.00..48.34 rows=2417 width=22) (actual time=0.001..0.161 rows=2516.00 loops=1)
+                                                   Storage: Memory  Maximum Storage: 271kB
+   ->  Aggregate  (cost=186.21..186.22 rows=1 width=32) (actual time=1.371..1.372 rows=1.00 loops=1)
+         Buffers: shared hit=4
+         InitPlan 5
+           ->  CTE Scan on totais  (cost=0.00..0.02 rows=1 width=18) (actual time=0.000..0.001 rows=1.00 loops=1)
+                 Storage: Memory  Maximum Storage: 17kB
+         ->  Limit  (cost=185.97..185.99 rows=10 width=82) (actual time=1.341..1.343 rows=10.00 loops=1)
+               Buffers: shared hit=4
+               ->  Sort  (cost=185.97..192.01 rows=2417 width=82) (actual time=1.341..1.342 rows=10.00 loops=1)
+                     Sort Key: ((COALESCE(sum(c.valor_usd_fob), '0'::numeric))::numeric(14,2)) DESC, c.setor_id
+                     Sort Method: top-N heapsort  Memory: 26kB
+                     Buffers: shared hit=4
+                     ->  HashAggregate  (cost=97.48..133.74 rows=2417 width=82) (actual time=1.302..1.313 rows=24.00 loops=1)
+                           Group Key: c.setor_id, s.nome
+                           Batches: 1  Memory Usage: 97kB
+                           Buffers: shared hit=1
+                           ->  Hash Join  (cost=24.62..79.35 rows=2417 width=82) (actual time=0.023..0.720 rows=2516.00 loops=1)
+                                 Hash Cond: (c.setor_id = s.id)
+                                 Buffers: shared hit=1
+                                 ->  CTE Scan on comercio c  (cost=0.00..48.34 rows=2417 width=50) (actual time=0.000..0.169 rows=2516.00 loops=1)
+                                       Storage: Memory  Maximum Storage: 271kB
+                                 ->  Hash  (cost=16.50..16.50 rows=650 width=64) (actual time=0.013..0.013 rows=25.00 loops=1)
+                                       Buckets: 1024  Batches: 1  Memory Usage: 10kB
+                                       Buffers: shared hit=1
+                                       ->  Seq Scan on setores s  (cost=0.00..16.50 rows=650 width=64) (actual time=0.005..0.007 rows=25.00 loops=1)
+                                             Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=233
+ Planning Time: 1.354 ms
+ Execution Time: 15.826 ms
+(103 rows)

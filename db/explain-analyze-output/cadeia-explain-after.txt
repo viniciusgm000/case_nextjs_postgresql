@@ -1,0 +1,62 @@
+                                                                            QUERY PLAN                                                                             
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ CTE Scan on empresa_alvo ea  (cost=49.76..49.78 rows=1 width=32) (actual time=0.562..0.565 rows=1.00 loops=1)
+   Storage: Memory  Maximum Storage: 17kB
+   Buffers: shared hit=16
+   CTE empresa_alvo
+     ->  Index Scan using empresas_pkey on empresas e  (cost=0.27..8.29 rows=1 width=47) (actual time=0.010..0.010 rows=1.00 loops=1)
+           Index Cond: (cnpj = '99000010000195'::text)
+           Index Searches: 1
+           Buffers: shared hit=3
+   CTE conexoes
+     ->  Nested Loop  (cost=0.00..3.10 rows=6 width=49) (actual time=0.008..0.022 rows=13.00 loops=1)
+           Join Filter: ((c.origem_setor_id = ea_1.setor_id) OR (c.destino_setor_id = ea_1.setor_id))
+           Rows Removed by Join Filter: 67
+           Buffers: shared hit=1
+           ->  CTE Scan on empresa_alvo ea_1  (cost=0.00..0.02 rows=1 width=32) (actual time=0.000..0.001 rows=1.00 loops=1)
+                 Storage: Memory  Maximum Storage: 17kB
+           ->  Seq Scan on cadeia c  (cost=0.00..1.80 rows=80 width=13) (actual time=0.003..0.006 rows=80.00 loops=1)
+                 Buffers: shared hit=1
+   InitPlan 3
+     ->  Aggregate  (cost=38.09..38.10 rows=1 width=32) (actual time=0.512..0.514 rows=1.00 loops=1)
+           Buffers: shared hit=13
+           ->  Subquery Scan on n  (cost=34.09..37.59 rows=100 width=124) (actual time=0.453..0.497 rows=13.00 loops=1)
+                 Buffers: shared hit=13
+                 ->  GroupAggregate  (cost=34.09..36.59 rows=100 width=72) (actual time=0.445..0.487 rows=13.00 loops=1)
+                       Group Key: con.setor_conectado_id, s.nome, con.nivel
+                       Buffers: shared hit=13
+                       ->  Sort  (cost=34.09..34.34 rows=100 width=83) (actual time=0.438..0.446 rows=191.00 loops=1)
+                             Sort Key: con.setor_conectado_id, s.nome, con.nivel, emp.cnpj
+                             Sort Method: quicksort  Memory: 36kB
+                             Buffers: shared hit=13
+                             ->  Hash Right Join  (cost=19.27..30.77 rows=100 width=83) (actual time=0.064..0.150 rows=191.00 loops=1)
+                                   Hash Cond: (emp.setor_id = con.setor_conectado_id)
+                                   Buffers: shared hit=7
+                                   ->  Seq Scan on empresas emp  (cost=0.00..9.00 rows=400 width=19) (actual time=0.002..0.027 rows=400.00 loops=1)
+                                         Buffers: shared hit=5
+                                   ->  Hash  (cost=19.19..19.19 rows=6 width=68) (actual time=0.054..0.055 rows=13.00 loops=1)
+                                         Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                         Buffers: shared hit=2
+                                         ->  Hash Join  (cost=0.20..19.19 rows=6 width=68) (actual time=0.045..0.051 rows=13.00 loops=1)
+                                               Hash Cond: (s.id = con.setor_conectado_id)
+                                               Buffers: shared hit=2
+                                               ->  Seq Scan on setores s  (cost=0.00..16.50 rows=650 width=64) (actual time=0.006..0.007 rows=25.00 loops=1)
+                                                     Buffers: shared hit=1
+                                               ->  Hash  (cost=0.12..0.12 rows=6 width=36) (actual time=0.030..0.030 rows=13.00 loops=1)
+                                                     Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                                     Buffers: shared hit=1
+                                                     ->  CTE Scan on conexoes con  (cost=0.00..0.12 rows=6 width=36) (actual time=0.008..0.026 rows=13.00 loops=1)
+                                                           Storage: Memory  Maximum Storage: 17kB
+                                                           Buffers: shared hit=1
+   InitPlan 4
+     ->  Aggregate  (cost=0.26..0.27 rows=1 width=32) (actual time=0.031..0.031 rows=1.00 loops=1)
+           ->  Sort  (cost=0.20..0.21 rows=6 width=78) (actual time=0.012..0.013 rows=13.00 loops=1)
+                 Sort Key: con_1.origem_setor_id, con_1.destino_setor_id
+                 Sort Method: quicksort  Memory: 25kB
+                 ->  CTE Scan on conexoes con_1  (cost=0.00..0.12 rows=6 width=78) (actual time=0.000..0.002 rows=13.00 loops=1)
+                       Storage: Memory  Maximum Storage: 17kB
+ Planning:
+   Buffers: shared hit=209 read=6
+ Planning Time: 0.702 ms
+ Execution Time: 0.713 ms
+(59 rows)
