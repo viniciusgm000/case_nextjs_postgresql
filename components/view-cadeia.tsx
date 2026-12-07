@@ -1,11 +1,10 @@
-'use client'
-
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { SankeyChart } from "./sankey-chart";
 
 interface Empresa {
 	cnpj: string,
@@ -37,7 +36,7 @@ export interface ViewCadeiaProps {
 }
 
 export function ViewCadeia({ cadeia } : ViewCadeiaProps) {
-	console.log(cadeia);
+	
 	
   return (
     <Card size="default" className="mx-auto w-full h-full">
@@ -45,6 +44,7 @@ export function ViewCadeia({ cadeia } : ViewCadeiaProps) {
         <CardTitle>Cadeia</CardTitle>
       </CardHeader>
       <CardContent>
+				<SankeyChart cadeiaData={cadeia}/>
       </CardContent>
     </Card>
   );
