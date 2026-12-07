@@ -76,7 +76,7 @@ docker compose exec -T db psql -U myuser -d mydb < {NOME_ARQUIVO}.sql # no diret
 	- ✅ Visualização da cadeia do setor da empresa com diagrama Sankey
 	- ✅ Exibição de um nível a jusante e um a montante
 	- ✅ Destaque às conexões ao passar o cursor do mouse
-	- ❌ Informações adicionais ao clicar em um setor : despriorizado devido a complexidade da biblioteca
+	- ✅ Informações adicionais ao clicar em um setor
 	- ✅ Lida com caso onde setor aparece como jusante e montante
 	- ✅ Implementação com D3.js Sankey
 - ✅ Biblioteca da Visão Geral Rechart, provida por Shadcn

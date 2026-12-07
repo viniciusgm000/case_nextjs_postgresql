@@ -142,11 +142,12 @@ interface SankeyChartProps {
   propWidth?: number;
   propHeight?: number;
   cadeiaData: CadeiaData;
+  showInfo: (sourceKey: string, targetKey: string) => (void);
 }
 
 // reference: https://www.react-graph-gallery.com/sankey-diagram
 
-export function SankeyChart({ propWidth, propHeight, cadeiaData }: SankeyChartProps) {
+export function SankeyChart({ propWidth, propHeight, cadeiaData, showInfo }: SankeyChartProps) {
 	const containerRef = useRef<HTMLDivElement | null>(null);
   const [measuredSize, setMeasuredSize] = useState({
     width: 800,
@@ -293,6 +294,7 @@ export function SankeyChart({ propWidth, propHeight, cadeiaData }: SankeyChartPr
         style={{ cursor: "pointer", transition: "stroke-opacity 120ms ease, stroke-width 120ms ease" }}
         onMouseEnter={() => setHoveredLinkIndex(i)}
         onMouseLeave={() => setHoveredLinkIndex(null)}
+        onClick={() => showInfo(sourceKey, targetKey)}
       >
         <title>{`${sourceLabel} -> ${targetLabel}: ${link.value}`}</title>
       </path>

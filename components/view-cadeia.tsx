@@ -1,3 +1,5 @@
+'use client'
+
 import {
   Card,
   CardContent,
@@ -5,6 +7,8 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { SankeyChart } from "./sankey-chart";
+import { useState } from "react";
+import { SetorInfoModal } from "./setor-info-modal";
 
 interface Empresa {
 	cnpj: string,
@@ -12,7 +16,7 @@ interface Empresa {
 	setorId: string
 }
 
-interface No {
+export interface No {
 	setorId: string,
 	nome: string,
 	nivel: string,
@@ -36,16 +40,37 @@ export interface ViewCadeiaProps {
 }
 
 export function ViewCadeia({ cadeia } : ViewCadeiaProps) {
+	const [ infoOpen, setInfoOpen ] = useState(false);
+	const [ infoParams, setInfoParams ] = useState({
+		sourceKey: '', targetKey: ''
+	});
 	
+	function showInfo(sourceKey: string, targetKey: string) {
+		setInfoOpen((value) => !value);
+		setInfoParams({sourceKey: sourceKey, targetKey: targetKey})
+	}
 	
   return (
-    <Card size="default" className="mx-auto w-full h-full">
-      <CardHeader>
-        <CardTitle>Cadeia</CardTitle>
-      </CardHeader>
-      <CardContent>
-				<SankeyChart cadeiaData={cadeia}/>
-      </CardContent>
-    </Card>
+		<div>
+			<Card size="default" className="mx-auto w-full h-full">
+				<CardHeader>
+					<CardTitle>Cadeia</CardTitle>
+				</CardHeader>
+				<CardContent>
+					<SankeyChart cadeiaData={cadeia} showInfo={showInfo}/>
+				</CardContent>
+			</Card>
+			{
+				infoOpen && 
+				<Card size="default" className="mx-auto w-full h-full mt-4">
+					<CardHeader>
+						<CardTitle>Informações Adicionais</CardTitle>
+					</CardHeader>
+					<CardContent>
+						<SetorInfoModal cadeiaData={cadeia} infoParams={infoParams}/>
+					</CardContent>
+				</Card>
+			}
+		</div>
   );
 }
