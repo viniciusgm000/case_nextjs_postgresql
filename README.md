@@ -25,7 +25,9 @@ POSTGRES_DB="mydb"
 
 Em seguida, levantar o backend e frontend Next.js, diretamente pelo npm:
 ```bash
-npm  run  dev # no diretório raiz
+npm install # no diretório raiz
+npm run dev # no diretório raiz ou
+npm run build && npm run start
 ```
 A API é disponibilizada na seguinte URL:
 ``
